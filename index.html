@@ -8,8 +8,8 @@
 <meta name="description" content="Свадебная флористика, оформление церемонии и банкетного зала в Перми и Пермском крае. Сравните палитры и выберите детали для вашей площадки.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="fonts/CormorantGaramond-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="master.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="master.css?v=5">
 
 </head>
 <body>
@@ -90,7 +90,7 @@
 <p><span data-t="t41">Green Decor · Пермь и Пермский край</span></p>
 <a href="tel:+79922190014" class="tel">+7 (992) 219-00-14</a>
 <a data-url="vk" target="_blank" rel="noopener" class="under"><span data-t="t42">Студия ВКонтакте</span><svg><use href="#arrow"/></svg></a><img class="signoff" loading="lazy" data-img="contact" alt=""></div>
-<form novalidate>
+<form novalidate id="request">
 <p class="demo">Это демо. Тестовая заявка придёт только разработчику Леонтию. Для бронирования свяжитесь со студией напрямую.</p>
 <div id="venueSummary" hidden></div><div id="saved"></div><div id="chosen"></div><div class="back"><a href="#palette">Изменить палитру</a><a href="#prices"><span data-t="t43">Добавить услуги</span></a></div>
 <div class="fields">
@@ -115,9 +115,34 @@
 <div class="photo"><img alt="" id="big"><button class="prev round" aria-label="Предыдущее фото"><svg><use href="#arrow"/></svg></button><button class="next round" aria-label="Следующее фото"><svg><use href="#arrow"/></svg></button></div>
 <div class="notes"><small id="number"></small><h3 id="title"></h3><div id="colors"></div><p id="description"></p><div id="credit"></div><div class="actions"><button id="save"></button><button class="btn" id="pick"></button></div><div id="saveNote" role="status"></div></div>
 </div></dialog>
+<a href="#request" id="quickLead" hidden>
+ <span id="leadStack" aria-hidden="true"></span>
+ <span id="leadAction"></span>
+ <span id="leadCount" aria-live="polite" hidden></span>
+ <svg aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<dialog id="service" aria-labelledby="serviceTitle">
+<button class="close" aria-label="Закрыть услугу" type="button">×</button>
+<div class="viewer">
+ <div class="photo">
+  <img id="serviceImage" alt="">
+  <button class="prev round" aria-label="Предыдущая услуга"><svg><use href="#arrow"/></svg></button>
+  <button class="next round" aria-label="Следующая услуга"><svg><use href="#arrow"/></svg></button>
+ </div>
+ <div class="notes">
+  <small id="serviceGroup"></small>
+  <h3 id="serviceTitle"></h3>
+  <p id="serviceDesc"></p>
+  <strong id="servicePrice"></strong>
+  <div class="serviceActions">
+   <button id="serviceToggle" class="btn"></button>
+   <a class="under" href="#request"><span data-t="t30"></span> <svg><use href="#arrow"/></svg></a>
+  </div>
+ </div>
+</div></dialog>
 <script src="photos.js"></script>
 <script>document.write('<script src="data.js?v='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 <script src="validate.js"></script>
-<script src="master.js?v=4"></script>
+<script src="master.js?v=5"></script>
 </body></html>

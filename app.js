@@ -3,8 +3,11 @@ const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
 let draftView
 try{if(parent!==window&&location.search.includes("preview=1"))draftView=parent.greenPreview}catch{}
 const D=draftView?.data||window.SITE_DATA,T=D.texts
+const serviceLabels={serviceAdd:'Добавить в заявку',serviceRemove:'Убрать из заявки'}
+for(const [k,v] of Object.entries(serviceLabels))T[k]??=v
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const src=p=>draftView?.images[p]||p
+const productSrc=p=>p.startsWith('i/')?p+'?v=5':src(p)
 document.title=T.title
 $('meta[name=description]').content=T.description
 for(const [k,v] of Object.entries(D.theme))document.documentElement.style.setProperty('--'+k,v)
@@ -15,7 +18,7 @@ all('[data-url]').forEach(x=>x.href=D.contacts[x.dataset.url])
 $('.tel').textContent=D.contacts.phone
 $('.tel').href='tel:+7'+D.contacts.phone.replace(/\D/g,'').slice(-10)
 $('.package ul').innerHTML=T.includes.split('\n').filter(Boolean).map(s=>'<li>'+esc(s)+'</li>').join('')
-$('#questions').innerHTML=D.faq.map(x=>'<details><summary>'+esc(x.name)+'</summary><p>'+esc(x.text)+'</p></details>').join('')
+$('#questions').innerHTML=D.faq.map((x,i)=>`<details><summary><span data-edit="faq.${i}.name">${esc(x.name)}</span></summary><p data-edit="faq.${i}.text">${esc(x.text)}</p></details>`).join('')
 $('#info').hidden=!D.faq.length
 $('#reviews').hidden=$('nav a[href="#reviews"]').hidden=!D.reviews.length
 $('#places').hidden=!D.venues.length
@@ -37,6 +40,8 @@ function hero(delta=0){
  $('#cover').alt=s[0]+' — '+s[3]
  $('#mood').textContent=s[2]
  $('#lead').textContent=s[3]
+ $('#mood').dataset.edit='series.'+sequence[current]+'.mood'
+ $('#lead').dataset.edit='series.'+sequence[current]+'.lead'
  if(delta&&nSeries>1){
   const i=sequence[current]
   if(choice===null)compare.splice(0,2,i,i===0?nSeries-1:0)
@@ -65,7 +70,7 @@ function palettes(){
  $('.duo').innerHTML=compare.map((i,k)=>`<div class="compare">
  <select aria-label="Палитра ${k+1}">${series.slice(0,nSeries).map((s,j)=>`<option value="${j}" ${i===j?'selected':''}>${esc(s[1])}</option>`).join('')}</select>
  <button class="zoom" aria-label="Увеличить фото, ${esc(series[i][1])}"><img loading="lazy" src="${src(series[i][7])}" alt="${esc(series[i][4])}"></button>
- ${swatches(i)}<p>${esc(series[i][4])}</p><button class="btn choose" aria-pressed="${choice===i}">${choice===i?esc(T.chosen):esc(T.choose)}</button></div>`).join('')
+ ${swatches(i)}<p data-edit="series.${i}.desc">${esc(series[i][4])}</p><button class="btn choose" aria-pressed="${choice===i}">${choice===i?esc(T.chosen):esc(T.choose)}</button></div>`).join('')
  all('.compare').forEach((el,k)=>{
  const i=compare[k]
  el.querySelector('select').onchange=e=>{
@@ -84,7 +89,7 @@ function choose(i){
  if(location.hash!=='#contact') location.hash='contact';else $('#contact').scrollIntoView()
 }
 palettes()
-$('#grid').innerHTML=series.map(s=>`<button class="project"><div><img loading="lazy" src="${src(s[6][0])}" alt="${esc(s[3])}"><b aria-hidden="true">↗</b></div>${esc(s[0])}</button>`).join('')
+$('#grid').innerHTML=series.map((s,i)=>`<button class="project"><div><img loading="lazy" src="${src(s[6][0])}" alt="${esc(s[3])}"><b aria-hidden="true">↗</b></div><span data-edit="series.${i}.name">${esc(s[0])}</span></button>`).join('')
 let active=0,frame=0
 const dialog=$('dialog')
 function slide(delta){
@@ -167,6 +172,7 @@ function venueShow(step=0){
  venueSelect.selectedIndex=loop(venueSelect.selectedIndex+step,venues.length)
  const i=Number(venueSelect.value),s=series[i]
  $('#venueDesc').textContent=s[4]
+ $('#venueDesc').dataset.edit='venues.'+venueSelect.selectedIndex+'.desc'
  $('#venuePhotos').innerHTML=s[6].map((id,j)=>'<button class="zoom '+(horizontal.has(id.slice(2,-5))?'wideShot':'')+'" aria-label="Открыть фото '+(j+1)+' · '+esc(s[0])+'"><img src="'+src(id)+'" loading="lazy" alt="'+esc(s[0])+', оформление Green Decor"></button>').join('')
  all('#venuePhotos button').forEach((b,j)=>b.onclick=()=>show(i,j))
  venueButton()
@@ -192,16 +198,92 @@ const items=D.items.map(r=>[r.img,1+D.cats.findIndex(c=>c.id===r.cat),r.name,r.p
 let filter=0
 const groups=[T.all,...D.cats.map(c=>c.name)]
 function catalog(){
- $('#filters').innerHTML=groups.map((g,i)=>`<button aria-pressed="${i===filter}">${esc(g)}</button>`).join('')
+ $('#filters').innerHTML=groups.map((g,i)=>`<button aria-pressed="${i===filter}"><span data-edit="${i?'cats.'+(i-1)+'.name':'texts.all'}">${esc(g)}</span></button>`).join('')
  all('#filters button').forEach((b,i)=>b.onclick=()=>{filter=i;catalog();all('#filters button')[i].focus({preventScroll:true})})
- $('#catalog').innerHTML=items.map(([id,g,n,p,d],i)=>filter&&filter!==g?'':`<button class="item" data-id="${i}" aria-pressed="${selected.has(i)}"><img loading="lazy" alt="" src="${src(id)}"><div><b>${esc(n)}</b><span>${esc(d)}</span>${esc(p)}</div><i aria-hidden="true">${selected.has(i)?'✓':'+'}</i></button>`).join('')
- all('.item').forEach(btn=>btn.onclick=()=>{
+ $('#catalog').innerHTML=items.map(([id,g,n,p],i)=>filter&&filter!==g?'':`
+  <article class="serviceCard">
+   <button class="productPhoto" type="button" aria-label="Подробнее · ${esc(n)}" aria-haspopup="dialog">
+    <img loading="lazy" src="${productSrc(id)}" alt="">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5"/></svg>
+   </button>
+   <button class="item" type="button" data-id="${i}" aria-pressed="${selected.has(i)}">
+    <b data-edit="items.${i}.name">${esc(n)}</b>
+    <span data-edit="items.${i}.price">${esc(p)}</span>
+    <i aria-hidden="true">${selected.has(i)?'✓':'+'}</i>
+   </button>
+  </article>`).join('')
+ all('.item').forEach(btn=>{
   const i=Number(btn.dataset.id)
-  if(selected.has(i))selected.delete(i);else selected.add(i)
-  btn.setAttribute('aria-pressed',selected.has(i));btn.querySelector('i').textContent=selected.has(i)?'✓':'+'
-  summary()
+  btn.onclick=()=>toggleService(i)
+  btn.previousElementSibling.onclick=()=>{serviceIndex=i;renderService();service.showModal()}
  })
 }
+const service=$('#service')
+let serviceIndex=0
+function toggleService(i){
+ if(selected.has(i))selected.delete(i);else selected.add(i)
+ const btn=$('.item[data-id="'+i+'"]')
+ btn.setAttribute('aria-pressed',selected.has(i))
+ btn.querySelector('i').textContent=selected.has(i)?'✓':'+'
+ summary()
+ if(service.open)serviceState()
+}
+function serviceState(){
+ const added=selected.has(serviceIndex)
+ $('#serviceToggle').textContent=added?'✓ '+T.serviceRemove:T.serviceAdd
+ $('#serviceToggle').setAttribute('aria-pressed',added)
+ $('#service .under').hidden=!added
+}
+function renderService(step=0){
+ const visible=all('.item').map(btn=>Number(btn.dataset.id))
+ serviceIndex=visible[loop(visible.indexOf(serviceIndex)+step,visible.length)]
+ const [path,g,name,price,desc]=items[serviceIndex]
+ $('#serviceImage').src=productSrc(path)
+ $('#serviceImage').alt=name
+ $('#serviceGroup').textContent=groups[g]
+ for(const [suffix,field,value] of [['Title','name',name],['Price','price',price],['Desc','desc',desc]]){
+  const node=$('#service'+suffix)
+  node.dataset.edit='items.'+serviceIndex+'.'+field
+  node.textContent=value
+ }
+ all('#service .round').forEach(b=>b.hidden=visible.length===1)
+ serviceState()
+ service.scrollTop=0
+}
+arrows('#service',renderService)
+$('#serviceToggle').onclick=()=>toggleService(serviceIndex)
+$('#service .close').onclick=$('#service .under').onclick=()=>service.close()
+service.onclick=e=>{if(e.target===service)service.close()}
+service.onkeydown=e=>{if(e.key==='ArrowRight')renderService(1);if(e.key==='ArrowLeft')renderService(-1)}
+let startPoint
+$('#serviceImage').ontouchstart=e=>startPoint=e.touches[0]
+$('#serviceImage').ontouchend=e=>{
+ if(!startPoint)return
+ const dx=e.changedTouches[0].clientX-startPoint.clientX,dy=e.changedTouches[0].clientY-startPoint.clientY
+ if(Math.abs(dx)>Math.max(55,Math.abs(dy)))renderService(dx>0?-1:1)
+ startPoint=null
+}
+const quick=$('#quickLead')
+function updateQuick(count){
+ const paths=[...saved.keys(),...Array.from(selected,i=>items[i][0]),pkg&&D.media.package,choice!==null&&series[choice][7]].filter(Boolean)
+ $('#leadStack').replaceChildren(...Array.from(new Set(paths)).slice(0,3).map(path=>{
+  const photo=new Image();photo.alt='';photo.src=productSrc(path);return photo
+ }))
+ $('#leadCount').hidden=!count
+ $('#leadCount').textContent=String(count)
+ $('#leadAction').textContent=count?T.t30:T.t13
+}
+function quickPosition(){
+ quick.hidden=innerWidth>760||$('.hero').getBoundingClientRect().bottom>innerHeight*.45||$('#contact').getBoundingClientRect().top<innerHeight-35
+}
+let queued=false
+function schedulePosition(){
+ if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;quickPosition()})}
+}
+window.addEventListener('scroll',schedulePosition,{passive:true})
+window.addEventListener('resize',schedulePosition)
+new ResizeObserver(schedulePosition).observe(document.body)
+quickPosition()
 $('#pack').onclick=()=>{pkg=!pkg;summary()}
 function choices(){
  const list=[]
@@ -215,6 +297,7 @@ function summary(){
  $('#pack').textContent=pkg?T.packed:T.pack
  $('#pack').setAttribute('aria-pressed',pkg)
  const list=choices()
+ updateQuick(list.length+saved.size)
  $('#count').textContent=(list.length+saved.size)?'В заявке — '+(list.length+saved.size):T.summary
  $('#chosen').replaceChildren()
  $('.back a').textContent=choice===null?T.pick:T.change
@@ -230,7 +313,7 @@ const quotes=D.reviews.map(r=>[esc(r.name),esc(r.text)])
 let review=0
 function quote(d){
  review=loop(review+d,quotes.length)
- $('#quote').innerHTML='<blockquote>«'+quotes[review][1]+'»</blockquote>'+quotes[review][0]
+ $('#quote').innerHTML=`<blockquote>«<span data-edit="reviews.${review}.text">${quotes[review][1]}</span>»</blockquote><span data-edit="reviews.${review}.name">${quotes[review][0]}</span>`
 }
 if(quotes.length)quote(0);arrows('.review',quote)
 const form=$('form'),send=$('form .btn'),fields=form.elements

@@ -1,9 +1,88 @@
 ;(()=>{
-if(draftView){$('.masterLink').hidden=true;return}
+if(draftView){
+ $('.masterLink').hidden=true
+ if(draftView.editing)enableInline()
+ return
+}
+function enableInline(){
+ document.body.classList.add('editing')
+ const ui=draftView
+ let activeField=null
+ const pathOf=node=>node.dataset.t?'texts.'+node.dataset.t:node.dataset.edit
+ const targets='[data-t],[data-edit]'
+ const packageLines=()=>T.includes.split('\n').filter(Boolean)
+ all('.package li').forEach((li,i)=>li.dataset.edit='lines.'+i)
+ $('.tel').dataset.edit='contacts.phone'
+ $('#pack').dataset.t='pack'
+ function sync(path,value){
+  const [group,index,key]=path.split('.')
+  if(group==='lines'){
+   const lines=packageLines()
+   lines[index]=value
+   T.includes=lines.join('\n')
+  }else if(key)D[group][index][key]=value
+  else D[group][index]=value
+  if(group==='series'){
+   const slot={name:0,mood:2,lead:3,desc:4}[key]
+   series[index][slot]=value
+  }
+  if(group==='reviews')quotes[index][key==='name'?0:1]=esc(value)
+  if(group==='items')items[index][{name:2,price:3,desc:4}[key]]=value
+  if(group==='venues')series[nSeries+Number(index)][4]=value
+  if(group==='cats')groups[Number(index)+1]=value
+  if(path==='texts.all')groups[0]=value
+  if(path==='contacts.phone')$('.tel').href='tel:+7'+value.replace(/\D/g,'').slice(-10)
+  all(targets).filter(node=>pathOf(node)===path).forEach(node=>node.textContent=value)
+ }
+ function finish(cancel=false){
+  if(!activeField)return
+  const {node,old,path}=activeField
+  activeField=null
+  const value=node.innerText.trim().replace(/[\r\n]+/g,' ')
+  node.removeAttribute('contenteditable')
+  const invalid=!value||value.length>4000||path==='contacts.phone'&&!/^[78]\d{10}$/.test(value.replace(/\D/g,''))
+  if(cancel||invalid||value===old){
+   node.textContent=old
+   if(invalid&&!cancel)ui.help('Вернули исходный текст. Проверьте '+(path==='contacts.phone'?'номер телефона.':'длину от 1 до 4000 символов.'),true)
+   else ui.help('Нажмите на текст в пунктирной рамке.')
+   return
+  }
+  sync(path,value)
+  ui.changed()
+ }
+ ui.finish=finish
+ document.addEventListener('click',e=>{
+  const node=e.target.closest(targets)
+  if(!node){
+   if(e.target.closest('a,button[type=submit]'))e.preventDefault()
+   return
+  }
+  e.stopImmediatePropagation()
+  if(node===activeField?.node){if(node.closest('a'))e.preventDefault();return}
+  e.preventDefault()
+  finish()
+  activeField={node,path:pathOf(node),old:node.textContent}
+  node.setAttribute('contenteditable','plaintext-only')
+  node.focus({preventScroll:true})
+  const range=new Range();range.selectNodeContents(node)
+  const sel=getSelection();sel.removeAllRanges();sel.addRange(range)
+  ui.help('Введите текст. Нажмите в другом месте для сохранения.')
+ },true)
+ document.addEventListener('focusout',e=>{if(e.target===activeField?.node)finish()},true)
+ document.addEventListener('keydown',e=>{
+  if(!activeField)return
+  e.stopImmediatePropagation()
+  if(!e.isComposing&&['Enter','Escape'].includes(e.key)){
+   e.preventDefault();finish(e.key==='Escape')
+  }
+ },true)
+ document.addEventListener('drop',e=>{if(activeField)e.preventDefault()})
+}
+
 const endpoint='https://script.google.com/macros/s/AKfycbz8HRlmioTLIMU8mvkgNwXOUnZxrzekSzDmYagfc39jxu5og30WD2E3jA7f4ye_laBx/exec'
 const sections={items:'Товары и услуги',cats:'Категории',package:'Свадебный пакет',series:'Серии и палитры',venues:'Площадки',studio:'О студии',story:'Проект студии',reviews:'Отзывы',faq:'Вопросы и ответы',contacts:'Контакты и форма',home:'Обложка и меню',portfolio:'Тексты портфолио',buttons:'Кнопки и подписи',theme:'Цвета сайта',more:'Настройки'}
 const names={items:'товар',cats:'категорию',series:'серию',venues:'площадку',reviews:'отзыв',faq:'вопрос'}
-const labels={name:'Название *',price:'Цена с валютой и единицей *',desc:'Описание',palette:'Название палитры *',mood:'Вторая строка заголовка *',lead:'Текст на обложке *',credit:'Подпись и автор фото',vk:'Ссылка на группу ВК',albums:'Альбомы ВК',reviews:'Обсуждение с отзывами ВК',phone:'Телефон',ink:'Текст, кнопки и тёмные разделы',cream:'Основной фон',sand:'Фон портфолио и пакета',gold:'Акцент на тёмном фоне',paper:'Фон обложки',accent:'Подписи на обложке',title:'Название вкладки',description:'Описание для поиска',includes:'Состав пакета, каждый пункт с новой строки',t25:'Название пакета и условия',t26:'Заголовок',t27:'Примечание',t33:'О студии',t34:'История проекта',t19:'Как сравнить палитры',t20:'Вступление к портфолио',t29:'Текст над каталогом',t6:'Название студии',t14:'Город и регион',t15:'Первая строка заголовка',t40:'Заголовок формы',t41:'Студия и город',t49:'Согласие',thanks:'После отправки',t23:'Площадка в форме и портфолио'}
+const labels={serviceAdd:'Кнопка добавления услуги',serviceRemove:'Кнопка удаления услуги',name:'Название *',price:'Цена с валютой и единицей *',desc:'Описание',palette:'Название палитры *',mood:'Вторая строка заголовка *',lead:'Текст на обложке *',credit:'Подпись и автор фото',vk:'Ссылка на группу ВК',albums:'Альбомы ВК',reviews:'Обсуждение с отзывами ВК',phone:'Телефон',ink:'Текст, кнопки и тёмные разделы',cream:'Основной фон',sand:'Фон портфолио и пакета',gold:'Акцент на тёмном фоне',paper:'Фон обложки',accent:'Подписи на обложке',title:'Название вкладки',description:'Описание для поиска',includes:'Состав пакета, каждый пункт с новой строки',t25:'Название пакета и условия',t26:'Заголовок',t27:'Примечание',t33:'О студии',t34:'История проекта',t19:'Как сравнить палитры',t20:'Вступление к портфолио',t29:'Текст над каталогом',t6:'Название студии',t14:'Город и регион',t15:'Первая строка заголовка',t40:'Заголовок формы',t41:'Студия и город',t49:'Согласие',thanks:'После отправки',t23:'Площадка в форме и портфолио'}
 const groups={home:['t6','t14','t15','t16','t17','t7','t8','t9','t10','t11','t12','t13'],portfolio:['t18','t19','t20','t21','t22','t23','t24'],package:['t25','t26','price','includes','t27','pack','packed','t28','t29','t30'],studio:['t31','t32','t33','t34','t35','t36'],reviews:['t37','t38'],faq:['t39'],contacts:['t40','t41','t42','t43','t44','hint0','t45','hint1','t46','t47','hint2','t48','hint3','hint4','t49','t50','thanks'],more:['title','description']}
 const media={package:'Свадебный пакет',portrait:'Портрет',detail:'Деталь проекта',faq:'Перед встречей',contact:'Фотография рядом с формой'}
 groups.buttons=Object.keys(T).filter(k=>!k.startsWith('alt')&&!Object.values(groups).flat().includes(k))
@@ -65,6 +144,7 @@ function login(){
    if(!db)await storage()
    const draft=await storeDraft('get')
    data=draft?.data||structuredClone(D);images=draft?.images||{}
+   for(const k of Object.keys(serviceLabels))data.texts[k]??=T[k]
    dirty=!!draft;idx=-1;section='items'
    render()
   }catch(e){msg(e.message,true)}
@@ -94,7 +174,7 @@ function textFields(box,keys){
  for(let k of keys)field(box,data.texts,k,k.startsWith('hint')?'Подсказка · '+T[k]:null,['includes','t19','t20','t29','t33','t34','description','t49'].includes(k)||T[k].length>65?'area':'text')
 }
 function photo(parent,path){
- const img=el('img',parent,'thumb');img.src=images[path]||path;img.alt=''
+ const img=el('img',parent,'thumb');img.src=images[path]||productSrc(path);img.alt=''
 }
 async function compress(file){
  const pic=await createImageBitmap(file)
@@ -195,7 +275,7 @@ function render(pos=0){
  root.replaceChildren()
  const bar=el('div',root,'toolbar')
  el('b',bar,'','Режим мастера')
- btn(bar,'Просмотр',preview)
+ btn(bar,'Просмотр',()=>preview())
  btn(bar,'Опубликовать',publish,'primary')
  btn(bar,'Выйти',close)
  notice=el('output',bar)
@@ -208,6 +288,8 @@ function render(pos=0){
   select.add(new Option(v,k,section===k,section===k))
  }
  select.onchange=()=>navigate(select.value)
+ const direct=btn(pane,'Править текст на сайте',()=>preview(true),'pageEdit')
+ direct.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l5-1 12-12-4-4L5 15zM14 6l4 4"/></svg>')
  el('h2',pane,'',sections[section])
  const rows=data[section]
  if(section==='story')idx=0
@@ -261,19 +343,47 @@ function validate(){
  if(err)msg(err,true)
  return !err
 }
-function back(){delete window.greenPreview;render(scroll)}
-function preview(){
+function back(){
+ window.greenPreview?.finish?.()
+ delete window.greenPreview
+ render(scroll)
+}
+function preview(editing=false,position=null){
  if(!validate())return
- scroll=root.scrollTop
- window.greenPreview={data:structuredClone(data),images}
+ if(!window.greenPreview)scroll=root.scrollTop
+ const view=window.greenPreview={data:structuredClone(data),images,editing,
+  help:msg,
+  changed(){data=structuredClone(view.data);change()}
+ }
  root.replaceChildren()
  const bar=el('div',root,'toolbar')
  btn(bar,'← Вернуться к правкам',back,'primary')
- el('span',bar,'','Предпросмотр')
  const frame=el('iframe',root);frame.title='Предпросмотр сайта'
- const anchor=({items:'prices',package:'prices',cats:'prices',story:'studio',venues:'projects',faq:'info',contacts:'contact',portfolio:'projects',reviews:'reviews',studio:'studio'})[section]||'top'
- frame.onload=()=>{if(section==='venues'){const doc=frame.contentDocument;doc.querySelector('#places').click();if(idx>=0){const s=doc.querySelector('#venueList');s.selectedIndex=idx;s.dispatchEvent(new Event('change'))}}}
- frame.src='./?preview=1#'+anchor
+ const toggle=btn(bar,editing?'Просмотр':'Править текст',()=>{
+  view.finish?.()
+  preview(!editing,frame.contentWindow.scrollY)
+ })
+ toggle.disabled=true
+ notice=el('output',bar)
+ if(editing)msg('Нажмите на текст в пунктирной рамке.')
+ const anchor=({items:'catalog',package:'prices',cats:'filters',story:'studio',venues:'projects',faq:'info',contacts:'contact',portfolio:'projects',reviews:'reviews',studio:'studio'})[section]||'top'
+ frame.onload=()=>{
+  const doc=frame.contentDocument
+  if(!doc?.querySelector('#places'))return
+  toggle.disabled=false
+  doc.documentElement.style.scrollBehavior='auto'
+  if(section==='venues'){
+   const places=doc.querySelector('#places')
+   if(!places.hidden){places.click();if(idx>=0){const s=doc.querySelector('#venueList');s.selectedIndex=idx;s.dispatchEvent(new Event('change'))}}
+  }
+  if(section==='reviews'&&idx>0)for(let i=0;i<idx;i++)doc.querySelector('.review .next').click()
+  if(section==='series'&&idx>0)for(let i=0;i<idx;i++)doc.querySelector('.hero .next').click()
+  if(section==='faq'&&idx>=0)doc.querySelectorAll('details')[idx].open=true
+  if(position!==null)frame.contentWindow.scrollTo(0,position)
+  else if(section==='items'&&idx>=0)doc.querySelectorAll('.serviceCard')[idx].scrollIntoView()
+  else doc.getElementById(anchor).scrollIntoView()
+ }
+ frame.src='./?preview=1'
 }
 async function publish(){
  if(busy||!validate())return

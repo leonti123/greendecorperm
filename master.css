@@ -56,3 +56,25 @@ body:has(#masterUI[open]){overflow:hidden}
 }
 #masterUI input,#masterUI textarea{color-scheme:light}#masterUI form{margin:0}
 #masterUI input::placeholder{color:#606b63}#masterUI .toolbar output{min-height:20px}
+
+#masterUI .pageEdit{display:flex;align-items:center;gap:8px;margin-bottom:14px;color:#285034;background:#ebf0e5;border-color:#bdcbb7}
+#masterUI .pageEdit:hover{color:white;background:#285034}
+#masterUI .pageEdit svg{width:18px;height:18px}
+#masterUI:has(iframe){display:flex;flex-direction:column;overflow:hidden}
+#masterUI:has(iframe) .toolbar{flex:none}
+#masterUI iframe{height:auto;min-height:0;flex:1}
+#masterUI .toolbar output.inlineHelp{line-height:1.35}
+.editing [data-t],.editing [data-edit]{cursor:text;outline:1px dashed #b17a39;outline-offset:3px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.editing [data-t]:hover,.editing [data-edit]:hover,.editing [contenteditable]{background:#fff8e6;color:#25382f;outline:2px solid #916332}
+.editing [contenteditable]{user-select:text;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:#25382f}
+.editing [contenteditable]:empty:after{content:' ';display:inline-block;width:2ch}
+.editing .project [data-edit]{display:inline-block}
+.editing .intro h1 span,.editing .bio h2>span{display:inline-block}
+.editing .item b{margin-bottom:5px}
+.editing .item span{justify-self:start}
+.editing .btn [data-t]{outline-color:var(--gold)}
+.editing .btn [contenteditable]{outline-color:#916332}
+@media(max-width:760px){
+ #masterUI:has(iframe) .toolbar{justify-content:space-between}
+ #masterUI:has(iframe) .toolbar button{font-size:13px;padding:8px 10px}
+}
