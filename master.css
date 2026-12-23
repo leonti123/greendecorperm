@@ -1,0 +1,58 @@
+#masterUI{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;background:#f8f6f0;color:#25382f;font:15px/1.5 Man,Arial,sans-serif;overflow:auto;--edge:max(16px,calc((100vw - 1060px)/2));--dark:#243e30;--muted:#57695c}
+body:has(#masterUI[open]){overflow:hidden}
+#masterUI *{box-sizing:border-box}
+#masterUI h2,#masterUI h3{margin:0 0 16px;font:400 clamp(32px,4vw,47px)/1.07 CG,serif;letter-spacing:-.03em}
+#masterUI h3{font-size:30px}
+#masterUI :is(button,input,textarea,select){border-radius:10px;font:inherit;line-height:1.4;padding:11px 15px;border:1px solid #c9cfc5;background:white;color:var(--dark);margin:0;white-space:normal;min-width:0}
+#masterUI button{min-height:44px;font-size:14px;cursor:pointer}
+#masterUI button:is(.primary,:hover,:focus-visible){background:var(--dark);color:white;border-color:var(--dark)}
+#masterUI button.danger{color:#8f2920;background:#fff5ee}
+#masterUI button:disabled{opacity:.5;pointer-events:none}
+#masterUI label{display:grid;gap:7px;font-size:14px;color:#425147;margin:0 0 18px}
+#masterUI :is(input,textarea,select){width:100%;font-size:16px;height:auto;resize:vertical;min-height:46px}
+#masterUI input[type=color]{height:52px;padding:4px}
+#masterUI input[type=file]{font-size:13px;padding:7px}
+#masterUI :focus-visible{outline:2px solid #9a6f43;outline-offset:2px}
+#masterUI .toolbar,#masterUI .line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#masterUI .line{margin:0 0 18px}
+#masterUI .toolbar{position:sticky;top:0;padding:13px var(--edge);background:#fff;border-bottom:1px solid #d5dad3;z-index:5}
+#masterUI .toolbar b{margin-right:auto;font:27px CG,serif}
+#masterUI output{color:#47624d;font-size:13px;flex-basis:100%;overflow-wrap:anywhere}
+#masterUI output.warn{color:#973823}
+#masterUI .login{background:#fff;margin:12vh auto 0;padding:clamp(22px,6vw,48px);width:min(440px,93%);border:1px solid #dcddd4;border-radius:20px}
+#masterUI .login svg{width:64px;height:64px;margin:0 0 22px}
+#masterUI .desk{display:grid;grid-template-columns:230px minmax(0,1fr);margin:30px var(--edge) 80px;gap:38px;align-items:start}
+#masterUI .rail{display:grid;gap:4px}
+#masterUI .rail button{text-align:left;border:none;background:none;padding:10px 14px}
+#masterUI .rail button:is(.primary,:hover){background:#e2e8de;color:var(--dark)}
+#masterUI .tabs{display:none}
+#masterUI .card{padding:24px;border-radius:16px;background:white;border:1px solid #e3e3da;margin-bottom:16px}
+#masterUI .row{display:flex;align-items:center;text-align:left;width:100%;gap:16px;margin-bottom:8px;overflow-wrap:anywhere}
+#masterUI .row img,#masterUI .thumb{width:66px;height:76px;border-radius:6px;object-fit:cover;flex-shrink:0}
+#masterUI .row span{flex:1}
+#masterUI .row small{font-size:13px;letter-spacing:0;text-transform:none;display:block;margin-top:3px;opacity:.8}
+#masterUI .hint{font-size:14px;color:var(--muted);margin:0 0 16px}
+#masterUI .thumb{width:115px;height:120px}
+#masterUI .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px;margin-bottom:16px}
+#masterUI .shot{background:#f7f6f2;border-radius:12px;padding:10px}
+#masterUI .shot img{width:100%;height:160px;object-fit:contain;margin-bottom:10px}
+#masterUI .shot button{padding:6px 10px;margin:2px;min-height:40px;font-size:13px}
+#masterUI .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#masterUI iframe{border:0;width:100%;height:calc(100dvh - 74px);display:block}
+#masterUI .wait{padding:15vh 8%;text-align:center}
+@media(max-width:760px){
+#masterUI .desk{display:block;margin-top:18px}
+#masterUI .rail{display:none}
+#masterUI .tabs{display:block;margin:0 0 20px}
+#masterUI .toolbar{gap:6px;padding:9px 12px}
+#masterUI .toolbar b{display:none}
+#masterUI .toolbar button{font-size:13px;padding:8px 10px}
+#masterUI .card{padding:15px}
+#masterUI .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+#masterUI .shot{padding:6px}
+#masterUI .shot img{height:144px}
+#masterUI .row{padding:9px;gap:10px}
+#masterUI .row img{width:55px;height:65px}
+}
+#masterUI input,#masterUI textarea{color-scheme:light}#masterUI form{margin:0}
+#masterUI input::placeholder{color:#606b63}#masterUI .toolbar output{min-height:20px}
