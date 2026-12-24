@@ -19,7 +19,7 @@ svg{display:block;width:30px;height:20px;fill:none;stroke:currentColor;stroke-wi
 img{display:block;width:100%;object-fit:cover}
 .wrap{width:min(86%,1350px);margin-inline:auto}
 .notice{text-align:center;background:#27382f;color:white;font-size:11px;padding:4px;letter-spacing:.04em}
-.hero{background:#1d160f;color:var(--cream);height:clamp(680px,88svh,990px);position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden}
+.hero{background:var(--paper);color:var(--cream);min-height:clamp(680px,88svh,990px);position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden}
 header,.pager,.controls,nav,.logo,.btn,.outline,.place,.under,#album,footer,.pkg,.summary{display:flex;align-items:center}
 header,footer,.controls,.pkg,.summary{justify-content:space-between}
 header{height:100px;border-bottom:1px solid #fff5;z-index:3}
@@ -35,19 +35,20 @@ nav a:hover,.tel:hover{text-decoration:underline;text-underline-offset:6px}
 #scene{z-index:-1}
 #scene picture{left:29%}
 #cover{height:100%;object-position:center 42%}
-#scene:after{content:'';background:linear-gradient(90deg,#18140f 0%,#1d160f 29%,rgba(30,21,13,.83) 36%,transparent 60%),linear-gradient(180deg,#100a0690,transparent 23%,transparent 70%,#100c09ad)}
+#scene:after{content:'';background:linear-gradient(90deg,color-mix(in srgb,var(--paper) 88%,#000) 0%,var(--paper) 29%,color-mix(in srgb,var(--paper) 83%,transparent) 37%,color-mix(in srgb,var(--paper) 52%,transparent) 47%,transparent 61%),linear-gradient(180deg,#100a0690,transparent 23%,transparent 70%,#100c09ad)}
 .intro{margin-block:auto;padding-bottom:1.5%}
 .place,small{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.place{gap:12px;color:var(--gold)}
+.place{gap:12px}
+.place,h1 em{color:var(--accent)}
 .place svg{width:21px;height:21px}
 h1,h2,h3{font:400 6.2vw/1 CG,Georgia,serif;letter-spacing:-.043em}
-h1{font-size:clamp(56px,6.17vw,104px);margin:26px 0}
+h1{font-size:clamp(56px,6.17vw,104px);margin:26px 0;max-width:54%}
 em{display:block;font:normal 1em/1 Pen,Georgia,serif;color:var(--gold)}
 .intro p{max-width:min(445px,39vw);font-size:clamp(16px,1.22vw,20px);color:#fffefaed;line-height:1.6;text-wrap:pretty}
 .btn{padding:18px 30px;background:var(--ink);color:white;font-size:15px}
 .btn:hover{background:#485e53}
 .hero .btn,#contact .btn{background:var(--gold);color:#211913}
-.intro .btn{margin-top:36px}
+.intro .btn{margin-top:36px;max-width:100%;white-space:normal;text-align:center}
 .hero .btn:hover,.outline:hover,#contact .btn:hover,.round:hover{background:var(--cream);color:#211913}
 .controls{margin-bottom:40px}
 .pager{gap:12px;font-size:14px;font-variant-numeric:tabular-nums}
@@ -57,17 +58,6 @@ em{display:block;font:normal 1em/1 Pen,Georgia,serif;color:var(--gold)}
 #counter{margin-left:17px}
 .pager i{width:105px;height:1px;background:linear-gradient(90deg,currentColor var(--progress,20%),#ffffff55 0)}
 .under,#album{border-bottom:1px solid;padding-block:6px;gap:14px;font-size:15px;width:fit-content}
-.garden .hero{background:#f1eee5;color:var(--ink)}
-.garden header{border-color:var(--line)}
-.garden .outline,.garden .controls .round{border-color:#637465}
-.garden .intro p,.garden .place,.garden em{color:#4a6353}
-.garden .intro .btn,.garden #album{background:var(--ink);color:#fff}
-.garden #album{padding:12px 20px;border:0;border-radius:26px}
-.garden .pager i{background:linear-gradient(90deg,currentColor var(--progress),#adb5a9 0)}
-.garden #scene:after{display:none}
-.garden #scene picture{inset:130px 7% 36px 55%;border-radius:52% 52% 3px 3px;overflow:hidden;outline:1px solid #9fa495;outline-offset:9px}
-.garden .controls{padding-right:2%}
-.garden .intro .btn:hover,.garden #album:hover{background:#526559}
 .block{padding-block:clamp(72px,7vw,136px)}
 h2{font-size:clamp(46px,5vw,86px);text-wrap:balance}
 h3{font-size:clamp(34px,3.55vw,58px)}
@@ -187,26 +177,21 @@ header{height:67px}
 .logo svg{width:32px;height:36px}
 .outline{font-size:12px;gap:8px;margin-right:8px;padding:9px 13px}
 .outline svg{display:none}
-.hero{height:clamp(718px,94svh,940px)}
+.hero{min-height:clamp(718px,94svh,940px)}
 #scene picture{inset:0 0 24%}
 #cover{object-position:center 36%}
-#scene:after{background:linear-gradient(180deg,#100b07b0,transparent 23%,transparent 34%,#18130fc9 56%,#1d160f 75%)}
+#scene:after{background:linear-gradient(180deg,#100b07b0,transparent 23%,transparent 34%,color-mix(in srgb,var(--paper) 81%,transparent) 56%,var(--paper) 75%)}
 .intro{margin:auto auto 0;padding:0}
+.hero header{margin-bottom:clamp(230px,31svh,325px)}
 .place{font-size:10px;gap:8px}.place svg{width:16px;height:16px}
-h1{font-size:clamp(42px,11.7vw,72px);margin:14px 0 18px;line-height:1.04}
+h1{max-width:none;font-size:clamp(42px,11.7vw,72px);margin:14px 0 18px;line-height:1.04}
 .intro p{max-width:395px;font-size:15px;line-height:1.5}
 .intro .btn{margin-top:22px}
 .btn{padding:15px 24px;font-size:14px}
 .controls{margin:28px auto 24px}
 .round,.close{width:43px;height:43px}
 .pager{gap:8px;font-size:12px}.pager i{width:32px}#counter{margin-left:4px}
-#album,.garden #album{font-size:12px;gap:2px;padding:6px 0}
-.garden #album{color:inherit;background:none;border-radius:0;border-bottom:1px solid}
-.garden #scene picture{inset:84px 6% 51% 6%;border-radius:49% 49% 0 0;outline-offset:5px}
-.garden .controls{padding-right:0}
-.garden .intro{background:var(--paper);padding-top:20px;position:relative}
-.garden .intro p{max-width:unset}
-.garden #album:hover{background:none}
+#album{font-size:12px;gap:2px;padding:6px 0}
 .block{padding-block:58px}
 h2{font-size:43px}
 .heading{margin-bottom:20px}
@@ -258,14 +243,7 @@ header .logo{font-size:22px}.logo svg{width:26px}
 .back a{border-bottom:1px solid}
 #credit{overflow-wrap:anywhere}
 .close{line-height:1}
-@media(min-width:761px){
-.garden #album{margin-bottom:20px}
-#scene:after{background:linear-gradient(90deg,#18140f 0%,#1d160f 29%,rgba(30,21,13,.83) 37%,rgba(30,21,13,.52) 47%,transparent 61%),linear-gradient(180deg,#100a0690,transparent 23%,transparent 70%,#100c09ad)}
-}
 @media(max-width:760px){
-.garden #scene{position:relative;flex:1;margin:18px 6% 10px}
-.garden #scene picture{inset:0}
-.garden .intro{padding-top:17px}
 .project:nth-child(3) img{object-position:center}
 }
 .zoom img[src$="/982.webp"]{object-position:center 87%}
@@ -387,25 +365,18 @@ header .logo{font-size:28px}
 }
 @media(max-width:380px){.browse{font-size:13px;gap:0 12px}}
 /* Сохраняем контраст на фото дневных церемоний. */
-:root:not(.garden) .hero:has(#cover:is([src$="/975.webp"],[src$="/961.webp"],[src$="/863.webp"])) #scene:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#130f0ae6 0%,#130f0a8c 11%,transparent 24%,transparent 70%,#130f0a70)}
+.hero:has(#cover:is([src$="/975.webp"],[src$="/961.webp"],[src$="/863.webp"])) #scene:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#130f0ae6 0%,#130f0a8c 11%,transparent 24%,transparent 70%,#130f0a70)}
 @media(min-width:761px){
-:root:not(.garden) .hero:has(#cover:is([src$="/975.webp"],[src$="/961.webp"],[src$="/863.webp"])) #scene:before{background:linear-gradient(#130f0aa1 0%,#130f0a8c 12%,transparent 27%,transparent 75%,#130f0a73),linear-gradient(90deg,transparent 30%,#130f0a75 47%,transparent 60%)}
+.hero:has(#cover:is([src$="/975.webp"],[src$="/961.webp"],[src$="/863.webp"])) #scene:before{background:linear-gradient(#130f0aa1 0%,#130f0a8c 12%,transparent 27%,transparent 75%,#130f0a73),linear-gradient(90deg,transparent 30%,#130f0a75 47%,transparent 60%)}
 }
 
-.garden .hero{background:var(--paper)}
-.garden .intro p,.garden .place,.garden em{color:var(--accent)}
 #reviews{background:var(--ink)}
 #contact h2{max-width:9em;text-wrap:balance}
 .masterLink{font-size:14px;text-decoration:underline;text-underline-offset:4px}
 footer{flex-wrap:wrap;gap:14px}
 .project,.compare,.package>div,.intro,.review>div,.notes{min-width:0;overflow-wrap:anywhere}
 .pkg,.summary{flex-wrap:wrap;gap:16px}
-.garden h1{max-width:52%}
-.garden .hero{height:auto;min-height:clamp(680px,88svh,990px)}
 @media(max-width:760px){
-.garden h1{max-width:none}
-.garden .hero{min-height:clamp(718px,94svh,940px)}
-.garden #scene{min-height:220px}
 footer .masterLink{order:3;flex-basis:100%}
 }
 

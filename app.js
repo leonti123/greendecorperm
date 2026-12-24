@@ -44,7 +44,7 @@ function hero(delta=0){
  $('#lead').dataset.edit='series.'+sequence[current]+'.lead'
  if(delta&&nSeries>1){
   const i=sequence[current]
-  if(choice===null)compare.splice(0,2,i,i===0?nSeries-1:0)
+  if(choice===null)compare.splice(0,2,i,i===0?1:0)
   else if(i!==choice)compare[compare[0]===choice?1:0]=i
   palettes()
  }
@@ -64,7 +64,7 @@ function menu(open){
 $('#burger').onclick=()=>menu(!$('#menu').classList.contains('show'))
 document.addEventListener('click',e=>{if(!e.target.closest('#burger'))menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
-const compare=nSeries>1?[0,nSeries-1]:[0]
+const compare=nSeries>1?[0,1]:[0]
 function palettes(){
  $('#picked').textContent=choice===null?'':'В заявке сохранена палитра «'+series[choice][1]+'»'
  $('.duo').innerHTML=compare.map((i,k)=>`<div class="compare">
@@ -117,7 +117,11 @@ let touch
 $('.photo').ontouchstart=e=>touch=e.touches[0].clientX
 $('.photo').ontouchend=e=>{let dx=e.changedTouches[0].clientX-touch;if(Math.abs(dx)>55)slide(dx>0?-1:1)}
 all('.project').forEach((b,i)=>b.onclick=()=>show(i))
-$('#album').onclick=()=>show(sequence[current])
+$('#album').onclick=()=>{
+ const i=sequence[current],r=D.series[i]
+ const mobile=matchMedia($('#scene source').media).matches
+ show(i,mobile?r.photos.indexOf(r.mobile):0)
+}
 const saved=new Map()
 function savedButton(){
  const id=series[active][6][frame]
