@@ -106,6 +106,7 @@ function show(i,j=0){
  $('#title').textContent=s[0];$('#colors').innerHTML=i<nSeries?swatches(i):''
  $('#description').textContent=s[4];$('#credit').textContent=s[9]
  $('#pick').textContent=i<nSeries?T.pick:T.next
+ all('.photo .round').forEach(button=>button.hidden=s[6].length===1)
  dialog.showModal();dialog.scrollTop=0
 }
 $('#pick').onclick=()=>{dialog.close();if(active<nSeries)choose(active);else if(location.hash!=='#contact')location.hash='contact';else $('#contact').scrollIntoView()}
@@ -160,7 +161,13 @@ for(const r of venues){
 }
 const storyIndex=series.length,story=D.story[0]
 series.push([story.name,'','','',story.desc,'',story.photos,null,null,story.credit])
-$('#story').onclick=()=>show(storyIndex)
+$('#storyName').textContent=story.name
+$('#studioScene img').src=src(story.photos[0])
+$('#studioScene img').alt=story.name
+$('#studioScene').onclick=$('#story').onclick=()=>show(storyIndex)
+const detailFrame=story.photos.indexOf(D.media.detail)
+const detailIndex=detailFrame<0?series.push([story.name,'','','',story.desc,'',[D.media.detail],null,null,story.credit])-1:storyIndex
+$('.studioDetail').onclick=()=>show(detailIndex,Math.max(0,detailFrame))
 function venueButton(){
  if(!venues.length)return
  const name=series[Number(venueSelect.value)][0]
@@ -313,10 +320,30 @@ function summary(){
  }
 }
 catalog();summary()
+const reviewKeys=r=>['reviewA'+r.id,'reviewB'+r.id]
+const reviewAlbums=D.reviews.map(r=>{
+ const photos=reviewKeys(r).map(k=>D.media[k]).filter(Boolean)
+ return series.push([r.name,'','','',r.text,'',photos,null,null,T.t37])-1
+})
 const quotes=D.reviews.map(r=>[esc(r.name),esc(r.text)])
 let review=0
 function quote(d){
  review=loop(review+d,quotes.length)
+ const album=reviewAlbums[review],photos=series[album][6]
+ const wall=$('#reviewPhotos')
+ wall.hidden=!photos.length
+ wall.replaceChildren()
+ photos.forEach((path,j)=>{
+  const button=document.createElement('button'),img=new Image()
+  button.className='zoom'
+  img.alt=D.reviews[review].name+', фото '+(j+1)
+  img.loading='lazy';img.src=src(path)
+  button.append(img)
+  button.onclick=()=>show(album,j)
+  wall.append(button)
+ })
+ $('.review .pager').hidden=quotes.length<2
+ $('#reviewNum').textContent=String(review+1).padStart(2,'0')+' / '+String(quotes.length).padStart(2,'0')
  $('#quote').innerHTML=`<blockquote>«<span data-edit="reviews.${review}.text">${quotes[review][1]}</span>»</blockquote><span data-edit="reviews.${review}.name">${quotes[review][0]}</span>`
 }
 if(quotes.length)quote(0);arrows('.review',quote)

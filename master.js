@@ -26,7 +26,14 @@ function enableInline(){
    const slot={name:0,mood:2,lead:3,desc:4}[key]
    series[index][slot]=value
   }
-  if(group==='reviews')quotes[index][key==='name'?0:1]=esc(value)
+  if(group==='reviews'){
+   quotes[index][key==='name'?0:1]=esc(value)
+   series[reviewAlbums[index]][key==='name'?0:4]=value
+  }
+  if(group==='story'&&key==='name'){
+   series[storyIndex][0]=series[detailIndex][0]=value
+   $('#studioScene img').alt=value
+  }
   if(group==='items')items[index][{name:2,price:3,desc:4}[key]]=value
   if(group==='venues')series[nSeries+Number(index)][4]=value
   if(group==='cats')groups[Number(index)+1]=value
@@ -251,6 +258,15 @@ function editor(pane,rows){
   field(box,r,'price');field(box,r,'desc',null,'area');single(box,r,'img','Фото товара *')
  }
  if(section==='faq'||section==='reviews')field(box,r,'text',section==='faq'?'Ответ *':'Отзыв *','area')
+ if(section==='reviews'){
+  reviewKeys(r).forEach((key,j)=>{
+   const panel=el('div',box,'shot')
+   single(panel,data.media,key,'Фото к отзыву '+(j+1))
+   if(data.media[key])btn(panel,'Убрать фото',()=>{
+    delete data.media[key];trimPhotos();render(root.scrollTop);change()
+   },'danger')
+  })
+ }
  if(section==='series'){
   for(let k of ['mood','lead','palette'])field(box,r,k,null,k==='lead'?'area':'text')
   const chips=el('div',box,'chips')
@@ -267,7 +283,9 @@ function editor(pane,rows){
   btn(line,'Удалить',()=>{
    if(['series','cats'].includes(section)&&rows.length===1)return msg('Нужно оставить хотя бы одну запись.',true)
    if(section==='cats'&&data.items.some(x=>x.cat===r.id))return msg('Сначала перенесите товары в другую категорию.',true)
-   if(confirm('Удалить '+(r.name||'эту запись')+' из черновика?')){rows.splice(idx,1);trimPhotos();navigate(section);change()}
+   if(!confirm('Удалить '+(r.name||'эту запись')+' из черновика?'))return
+   if(section==='reviews')for(const key of reviewKeys(r))delete data.media[key]
+   rows.splice(idx,1);trimPhotos();navigate(section);change()
   },'danger')
  }
 }
@@ -306,7 +324,8 @@ function render(pos=0){
     rows.forEach((r,i)=>{
      if(!r.name.toLowerCase().includes(q.toLowerCase()))return
      const item=btn(list,'',()=>navigate(section,i),'row')
-     if(r.img||r.photos?.length)photo(item,r.img||r.photos[0])
+     const thumbnail=r.img||r.photos?.[0]||(section==='reviews'&&reviewKeys(r).map(k=>data.media[k]).find(Boolean))
+     if(thumbnail)photo(item,thumbnail)
      const content=el('span',item,'',r.name||'Без названия')
      if(r.price||r.photos)el('small',content,'',r.price||'Фото · '+r.photos.length)
      el('b',item,'','›')

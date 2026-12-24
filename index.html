@@ -8,8 +8,8 @@
 <meta name="description" content="Свадебная флористика, оформление церемонии и банкетного зала в Перми и Пермском крае. Сравните палитры и выберите детали для вашей площадки.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="fonts/CormorantGaramond-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
-<link rel="stylesheet" href="master.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="master.css?v=7">
 
 </head>
 <body>
@@ -72,26 +72,47 @@
 </section>
 <section id="studio" class="block">
 <div class="wrap story">
-<div class="portrait"><img loading="lazy" data-img="portrait" alt=""><img loading="lazy" data-img="detail" alt=""></div>
-<div class="bio"><small><span data-t="t31">Студия в Перми</span></small><h2><span data-t="t32">За кулисами</span><em><span data-t="t6">Green Decor</span></em></h2>
-<p><span data-t="t33">В ноябре 2026 года владельцем Green Decor стал Никита, основатель студии декора «Мера». Теперь две команды работают вместе.</span></p>
-<p><span data-t="t34">Идею для одной из церемоний в Aura Grand Hall подсказала история пары. Они познакомились у водопадов. В зале мы собрали каскад из голубой ткани и огромных бумажных цветов. Каждый лепесток приклеили вручную.</span></p>
-<button id="story" class="btn"><span data-t="t35">Посмотреть проект</span><svg><use href="#arrow"/></svg></button>
-<a href="#contact" class="under"><span data-t="t36">Рассказать о свадьбе</span><svg><use href="#arrow"/></svg></a></div>
+<div class="bio">
+ <small><svg aria-hidden="true"><use href="#star"/></svg><span data-t="t31">Студия в Перми</span></small>
+ <h2><span data-t="t32">За кулисами</span><em><span data-t="t6">Green Decor</span></em></h2>
+ <div class="owner"><img loading="lazy" data-img="portrait" alt=""><p><span data-t="t33"></span></p></div>
+</div>
+<div class="studioPhotos">
+ <button class="zoom" id="studioScene"><img loading="lazy" alt=""></button>
+ <button class="studioDetail zoom"><img loading="lazy" data-img="detail" alt=""></button>
+</div>
+<div class="caseText">
+ <h3 id="storyName" data-edit="story.0.name"></h3>
+ <p><span data-t="t34"></span></p>
+ <div class="storyActions">
+  <button id="story" class="btn"><span data-t="t35">Посмотреть проект</span><svg><use href="#arrow"/></svg></button>
+  <a href="#contact" class="under"><span data-t="t36">Рассказать о свадьбе</span><svg><use href="#arrow"/></svg></a>
+ </div>
+</div>
 </div></section>
 <section id="reviews" class="block">
-<div class="wrap review"><div><span class="quoteMark" aria-hidden="true">“</span><h2><span data-t="t37">Отзывы пар</span></h2><a data-url="reviews" target="_blank" rel="noopener" class="under"><span data-t="t38">Все отзывы в ВК</span><svg><use href="#arrow"/></svg></a></div>
-<div><div id="quote" aria-live="polite"></div><div class="pager"><button class="prev round" aria-label="Предыдущий отзыв"><svg><use href="#arrow"/></svg></button><button class="next round" aria-label="Следующий отзыв"><svg><use href="#arrow"/></svg></button></div></div></div>
+<div class="wrap review">
+ <div class="reviewHead">
+  <h2><span data-t="t37">Отзывы пар</span></h2>
+  <div class="pager"><button class="prev round" aria-label="Предыдущий отзыв"><svg><use href="#arrow"/></svg></button><span id="reviewNum"></span><button class="next round" aria-label="Следующий отзыв"><svg><use href="#arrow"/></svg></button></div>
+ </div>
+ <div id="reviewPhotos"></div>
+ <div class="reviewBody">
+  <div id="quote" aria-live="polite"></div>
+  <a data-url="reviews" target="_blank" rel="noopener" class="under"><span data-t="t38">Все отзывы в ВК</span><svg><use href="#arrow"/></svg></a>
+ </div>
+</div>
 </section>
 <section class="wrap block" id="info"><div><h2><span data-t="t39">Перед встречей</span></h2><img loading="lazy" data-img="faq" alt=""></div><div id="questions"></div>
 </section>
 <section id="contact" class="block"><div class="wrap layout">
-<div><svg class="seal"><use href="#flower"/></svg><h2><span data-t="t40">Обсудим вашу дату?</span></h2>
+<div class="invitation"><img class="signoff" loading="lazy" data-img="contact" alt=""><svg class="seal" aria-hidden="true"><use href="#flower"/></svg><h2><span data-t="t40">Обсудим вашу дату?</span></h2>
 <p><span data-t="t41">Green Decor · Пермь и Пермский край</span></p>
 <a href="tel:+79922190014" class="tel">+7 (992) 219-00-14</a>
-<a data-url="vk" target="_blank" rel="noopener" class="under"><span data-t="t42">Студия ВКонтакте</span><svg><use href="#arrow"/></svg></a><img class="signoff" loading="lazy" data-img="contact" alt=""></div>
+<a data-url="vk" target="_blank" rel="noopener" class="under"><span data-t="t42">Студия ВКонтакте</span><svg><use href="#arrow"/></svg></a></div>
 <form novalidate id="request">
-<p class="demo">Это демо. Тестовая заявка придёт только разработчику Леонтию. Для бронирования свяжитесь со студией напрямую.</p>
+<div class="letterhead"><svg aria-hidden="true"><use href="#flower"/></svg></div>
+<p class="demo">Демо-заявку получит только разработчик Леонтий. Для бронирования свяжитесь со студией напрямую.</p>
 <div id="venueSummary" hidden></div><div id="saved"></div><div id="chosen"></div><div class="back"><a href="#palette">Изменить палитру</a><a href="#prices"><span data-t="t43">Добавить услуги</span></a></div>
 <div class="fields">
 <label><span data-t="t44">Имя *</span><input name="name" required autocomplete="given-name" maxlength="60" data-hint="hint0"></label>
@@ -142,7 +163,7 @@
 </div></dialog>
 <script src="photos.js"></script>
 <script>document.write('<script src="data.js?v='+Math.floor(Date.now()/60000)+'"><\/script>')</script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 <script src="validate.js"></script>
-<script src="master.js?v=6"></script>
+<script src="master.js?v=7"></script>
 </body></html>
